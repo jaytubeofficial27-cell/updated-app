@@ -2815,12 +2815,9 @@ var bootScreenActive = false;
         xmasLastPhase = null;
         return;
       }
-      var dismissed = false;
-      try { dismissed = sessionStorage.getItem('audhme_xmas_dismissed') === '1'; } catch (e) {}
-
       var now = new Date();
       var phase = getChristmasPhase(now);
-      if (phase === 'hidden' || dismissed) {
+      if (phase === 'hidden') {
         banner.hidden = true;
         banner.classList.remove('xmas-celebration');
         xmasLastPhase = phase;
@@ -2854,13 +2851,6 @@ var bootScreenActive = false;
         if (timerEl) timerEl.textContent = formatChristmasCountdown(target, now);
       }
     }
-
-    function dismissChristmasCountdown() {
-      try { sessionStorage.setItem('audhme_xmas_dismissed', '1'); } catch (e) {}
-      var banner = document.getElementById('christmas-countdown-banner');
-      if (banner) banner.hidden = true;
-    }
-    window.dismissChristmasCountdown = dismissChristmasCountdown;
 
     function initChristmasCountdown() {
       if (xmasCountdownInterval) clearInterval(xmasCountdownInterval);
