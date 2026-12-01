@@ -2335,6 +2335,7 @@ var bootScreenActive = false;
       var adminWeatherStatus = document.getElementById('founder-weather-status');
       if (adminWeatherStatus) adminWeatherStatus.textContent = 'Local weather: ' + (atmoState.weather === 'live' ? (liveWeatherStatus || 'Not checked yet.') : 'Live weather is not selected.') + (liveWeatherDiagnostic ? ' Details: ' + liveWeatherDiagnostic : '');
 
+      updateChristmasCountdown();
       if (rebuildParticles || changed) {
         initAtmosphereCanvas();
       }
@@ -2834,6 +2835,7 @@ var bootScreenActive = false;
       if (phase !== xmasLastPhase) {
         if (phase === 'countdown') {
           banner.classList.remove('xmas-celebration');
+          if (headingEl) headingEl.textContent = '🎄 A gentle countdown to Christmas 🎄';
           if (timerEl) timerEl.style.display = '';
           if (msgEl) msgEl.textContent = 'The Sanctuary is wrapping itself in light.';
         } else if (phase === 'celebration') {
